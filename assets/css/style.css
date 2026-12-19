@@ -1,0 +1,186 @@
+/* =====================================================================
+   style.css – legt das Aussehen ALLER Seiten fest.
+   Aufbau: 1 Farben, 2 Grundlagen, 3 Kopf, 4 Bausteine, 5 Fuß, 6 Handy
+   ===================================================================== */
+
+/* 1  FARBEN UND MASSE ------------------------------------------------
+   Variablen: hier einmal ändern, wirkt überall. */
+:root {
+  --ink: #1b2430;          /* Textfarbe */
+  --muted: #667085;        /* grauer Nebentext */
+  --line: #e4e7ec;         /* feine Linien und Ränder */
+  --paper: #fafaf8;        /* Seitenhintergrund */
+  --white: #ffffff;        /* Hintergrund der Karten */
+  --accent: #27476e;       /* Akzentfarbe: Links und Knöpfe (Dunkelblau) */
+  --accent-soft: #e9eef5;  /* sehr helle Variante der Akzentfarbe */
+  --max: 980px;            /* maximale Breite des Inhalts */
+}
+
+/* 2  GRUNDLAGEN ------------------------------------------------------ */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  /* Systemschrift des Geräts: nichts wird von fremden Servern geladen */
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.65;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+h1 { font-size: 2.4rem; line-height: 1.15; margin: 0 0 1rem; letter-spacing: -0.02em; }
+h2 { font-size: 1.35rem; margin: 0 0 1rem; }
+h3 { font-size: 1.05rem; line-height: 1.4; margin: 0 0 0.4rem; }
+
+/* .wrap begrenzt die Breite und zentriert den Inhalt */
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 1.5rem; }
+
+/* main.wrap statt nur main: sonst gewinnt die Regel .wrap oben und setzt den Abstand auf 0 */
+main.wrap { padding-top: 3.5rem; padding-bottom: 5rem; }
+section { margin-top: 3rem; }
+
+.lead { font-size: 1.15rem; color: #344054; max-width: 46rem; }
+.kicker {
+  text-transform: uppercase; letter-spacing: 0.08em;
+  font-size: 0.8rem; font-weight: 600; color: var(--accent); margin: 0 0 0.75rem;
+}
+
+/* 3  KOPF MIT MENÜ ---------------------------------------------------- */
+.site-header {
+  position: sticky; top: 0;            /* bleibt beim Scrollen oben stehen */
+  background: rgba(250, 250, 248, 0.95);
+  border-bottom: 1px solid var(--line);
+}
+.header-inner {
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 0.75rem;
+  padding-top: 0.9rem; padding-bottom: 0.9rem;
+}
+.brand { display: flex; align-items: center; gap: 0.75rem; color: var(--ink); }
+.brand:hover { text-decoration: none; }
+.brand-mark {
+  display: grid; place-items: center;
+  width: 2.5rem; height: 2.5rem; border-radius: 10px;
+  background: var(--accent); color: var(--white);
+  font-weight: 700; font-size: 0.9rem;
+}
+.brand-text small { display: block; color: var(--muted); font-size: 0.8rem; line-height: 1.2; }
+
+nav { display: flex; gap: 0.25rem; flex-wrap: wrap; }
+nav a {
+  padding: 0.4rem 0.8rem; border-radius: 8px;
+  color: var(--ink); font-size: 0.95rem; font-weight: 500;
+}
+nav a:hover { background: var(--accent-soft); text-decoration: none; }
+nav a.active { background: var(--accent-soft); color: var(--accent); }
+
+/* 4  BAUSTEINE -------------------------------------------------------- */
+
+/* Einstieg der Startseite: Text links, Foto rechts */
+.hero {
+  display: grid; grid-template-columns: 1fr 220px; gap: 3rem;
+  align-items: center; margin-top: 0;
+}
+.portrait { width: 220px; height: 220px; border-radius: 50%; object-fit: cover; }
+.portrait-placeholder {
+  display: grid; place-items: center;
+  background: var(--accent-soft); color: var(--accent);
+  font-size: 3rem; font-weight: 700;
+}
+
+/* Knöpfe */
+.button-row { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.5rem; }
+.button {
+  display: inline-block; padding: 0.6rem 1.2rem; border-radius: 8px;
+  background: var(--accent); color: var(--white); font-weight: 600;
+  border: 1px solid var(--accent);
+}
+.button:hover { text-decoration: none; opacity: 0.9; }
+.button-light { background: transparent; color: var(--accent); }
+
+/* Stichworte (Forschungsinteressen) */
+.tags { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.tags li {
+  background: var(--accent-soft); color: var(--accent);
+  padding: 0.3rem 0.85rem; border-radius: 999px; font-size: 0.9rem; font-weight: 500;
+}
+
+/* Karten (Paper, Kontakt) */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+.card {
+  background: var(--white); border: 1px solid var(--line);
+  border-radius: 12px; padding: 1.25rem 1.4rem; margin-bottom: 1rem;
+}
+.cards .card { margin-bottom: 0; }
+.card p { margin: 0.4rem 0 0; }
+.card-meta {
+  text-transform: uppercase; letter-spacing: 0.06em;
+  font-size: 0.75rem; font-weight: 600; color: var(--accent); margin: 0 0 0.5rem !important;
+}
+.authors { color: var(--muted); font-size: 0.95rem; }
+.card-links { display: flex; gap: 1.25rem; flex-wrap: wrap; font-size: 0.95rem; font-weight: 500; }
+
+/* Aufklappbarer Abstract und kleine Hinweiszeile in einer Karte */
+details { margin-top: 0.6rem; }
+summary { cursor: pointer; color: var(--accent); font-weight: 500; font-size: 0.95rem; }
+details p { color: #344054; font-size: 0.95rem; }
+.note { color: var(--muted); font-size: 0.9rem; }
+
+/* Hervorgehobene Zeile, z. B. Lehrpreis */
+.highlight {
+  display: inline-block; background: var(--accent-soft); border-left: 3px solid var(--accent);
+  padding: 0.6rem 1rem; border-radius: 0 8px 8px 0; margin: 0.5rem 0 0;
+}
+
+/* Listen */
+.plain-list { margin: 0; padding-left: 1.2rem; }
+.plain-list li { margin-bottom: 0.4rem; }
+.year { color: var(--muted); margin-top: 1.5rem; }
+/* Vortragstitel unter einer Konferenz, kleine Kennzeichnung "Lecture" */
+.talk { display: block; color: var(--muted); font-size: 0.92rem; font-style: italic; }
+.badge {
+  display: inline-block; margin-left: 0.4rem; padding: 0.05rem 0.55rem; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent); font-size: 0.78rem; font-weight: 600;
+}
+
+/* Tabellen (Teaching) */
+.table { width: 100%; border-collapse: collapse; background: var(--white);
+         border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.table th, .table td { text-align: left; padding: 0.7rem 1rem; border-bottom: 1px solid var(--line); }
+.table th { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.table tr:last-child td { border-bottom: none; }
+.table td:nth-child(4) { color: var(--muted); font-size: 0.92rem; }   /* Spalte "Terms" */
+.table + .note { margin-top: 0.75rem; }
+
+/* Zeitleiste (CV): links der Zeitraum, rechts die Station */
+.timeline { list-style: none; padding: 0; margin: 0; }
+.timeline li {
+  display: grid; grid-template-columns: 130px 1fr; gap: 1rem;
+  padding: 0.9rem 0; border-bottom: 1px solid var(--line);
+}
+.timeline li:last-child { border-bottom: none; }
+.when { color: var(--muted); font-size: 0.95rem; }
+
+/* 5  FUSS ------------------------------------------------------------- */
+.site-footer { border-top: 1px solid var(--line); background: var(--white); color: var(--muted); font-size: 0.85rem; line-height: 1.45; }
+.footer-inner {
+  display: flex; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap;
+  padding-top: 0.9rem; padding-bottom: 0.9rem;
+}
+.site-footer strong { color: var(--ink); }
+.footer-links { display: flex; gap: 1.25rem; flex-wrap: wrap; align-items: flex-start; }
+
+/* 6  HANDY -----------------------------------------------------------
+   Diese Regeln gelten nur, wenn das Fenster schmaler als 700 Pixel ist. */
+@media (max-width: 700px) {
+  h1 { font-size: 1.9rem; }
+  .hero { grid-template-columns: 1fr; gap: 1.5rem; }
+  .portrait { width: 140px; height: 140px; order: -1; }   /* Foto nach oben */
+  .timeline li { grid-template-columns: 1fr; gap: 0.2rem; }
+  .brand-text small { display: none; }
+  .table { display: block; overflow-x: auto; }             /* breite Tabellen seitlich wischbar */
+  .footer-inner { flex-direction: column; gap: 0.6rem; }
+}
